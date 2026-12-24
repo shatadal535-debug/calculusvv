@@ -3,11 +3,13 @@
   "name": "calculusv",
   "version": "1.0.0",
   "private": true,
+  "engines": {
+    "node": "22.x"
+  },
   "scripts": {
     "start": "node server.js"
   },
   "dependencies": {
-    "express": "^4.21.2",
-    "better-sqlite3": "^11.7.0"
+    "express": "^4.21.2"
   }
 }
