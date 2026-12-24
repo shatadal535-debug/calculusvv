@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CalculusV</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#090d1b;color:white;
+ font-family:Arial,sans-serif;padding:22px;
+}
+header{display:flex;justify-content:space-between;
+ align-items:center;margin-bottom:35px}
+.logo{font-size:23px;font-weight:bold;color:#42e8e4}
+.card{
+ background:linear-gradient(140deg,#1b315e,#11182e);
+ border:1px solid #344b78;border-radius:20px;
+ padding:25px;margin-bottom:20px;text-align:center;
+}
+small{color:#91a4c9}
+.balance{font-size:42px;color:#42e8e4;
+ margin:15px;font-weight:bold}
+.coin{
+ width:125px;height:125px;border-radius:50%;
+ border:5px solid #ffe18b;
+ background:linear-gradient(135deg,#fff1a0,#e5a52b);
+ color:#15244b;font-size:55px;font-weight:bold;
+ margin:25px auto;display:grid;place-items:center;
+ cursor:pointer;box-shadow:0 0 30px #e5a52b55;
+}
+button{
+ border:0;border-radius:12px;padding:15px;
+ background:#263d70;color:white;font-size:15px;
+ width:100%;margin:6px 0;cursor:pointer;
+}
+button:active{opacity:.7}
+footer{text-align:center;color:#7083a8;
+ margin-top:35px;font-size:12px}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">CALCULUSV</div>
+ <small>● ONLINE</small>
+</header>
+
+<div class="card">
+ <small>YOUR TOTAL BALANCE</small>
+ <div class="balance" id="balance">0 CV</div>
+ <small>Virtual Coins</small>
+</div>
+
+<div class="card">
+ <h2>Tap to Earn</h2>
+ <div class="coin" id="tap">C</div>
+ <small>Tap to collect virtual coins</small>
+</div>
+
+<div class="card">
+ <h3>Daily Check-in</h3>
+ <button id="daily">Claim +100 CV</button>
+</div>
+
+<div class="card">
+ <h3>Earn More</h3>
+ <button onclick="show('Tasks')">⚡ Tasks</button>
+ <button onclick="show('Friends')">👥 Referral</button>
+ <button onclick="show('Leaderboard')">🏆 Leaderboard</button>
+</div>
+
+<footer>
+ CalculusV © 2026<br>
+ Virtual points only
+</footer>
+
+<script>
+const tg=window.Telegram.WebApp;
+tg.ready();
+tg.expand();
+
+let coins=0;
+let checked=false;
+
+function update(){
+ document.getElementById("balance").innerText=
+ coins.toLocaleString()+" CV";
+}
+
+document.getElementById("tap").onclick=()=>{
+ coins++;
+ update();
+};
+
+document.getElementById("daily").onclick=()=>{
+ if(checked){
+  alert("Already claimed today!");
+  return;
+ }
+ coins+=100;
+ checked=true;
+ update();
+ document.getElementById("daily").innerText="Claimed ✓";
+};
+
+function show(page){
+ alert(page+" section coming soon!");
+}
+</script>
+</body>
+</html>
